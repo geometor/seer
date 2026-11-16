@@ -1,7 +1,14 @@
-seer
+:site_title: SEER
+
+.. container:: author-overline
+
+   semantic digital archive • reasoning engine
+
+====
+SEER
 ====
 
-An AI-driven framework for solving abstraction and reasoning challenges.
+``geometor.seer`` is the abstract visual reasoning and program-synthesis engine of the interconnected `GEOMETOR <https://geometor.com/books/>`_ semantic digital archive. It investigates how collaborative cognitive topologies ("Dreamer" and "Coder") discover transformation invariants and synthesize executable Python programs from minimal geometric demonstrations.
 
 .. include:: intro.rst
 
@@ -14,8 +21,6 @@ recent logs
    :reverse:
    :limit: 5
 
-
-
 .. toctree::
    :hidden:
    :maxdepth: 2
@@ -26,11 +31,10 @@ recent logs
    logs.rst
    demos/index.rst
    refs/index.rst
-   todos.rst
+   todos/index.rst
    changelog.rst
    connect.rst
    about.rst
-
 
 indices
 -------

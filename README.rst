@@ -1,70 +1,48 @@
-GEOMETOR • SEER
+GEOMETOR • seer
 ===============
 
-.. image:: https://img.shields.io/github/license/geometor/seer.svg
-   :target: https://github.com/geometor/seer/blob/main/LICENSE
+**Visit the Online Archive:** https://geometor.github.io/seer/
 
-**An AI-driven framework for solving abstraction and reasoning challenges.**
+**SEER • Multi-agent Python program-synthesis engine for abstract visual reasoning (ARC-AGI)**
 
-Overview
---------
+Mission
+-------
 
-SEER is an AI-driven framework for finding functions to transform inputs to outputs from a set of training data. It combines natural language understanding, visual reasoning, and code generation to identify patterns and develop algorithmic solutions.
+``geometor/seer`` is part of the interconnected `GEOMETOR <https://geometor.com>`_ semantic digital archive. It provides a multi-agent program-synthesis framework designed to tackle abstract visual reasoning benchmarks (such as ARC-AGI) through collaborative cognitive topologies. By combining natural language concept formation ("Dreamer"), Python code synthesis ("Coder"), and rigorous execution sandboxes, it liberates visual pattern discovery into inspectable symbolic transformations across the GEOMETOR corpus.
 
-Key Features
-------------
+Capabilities & Interactive Docs
+-------------------------------
 
-- **Multi-role AI Collaboration**: specialized roles ("dreamer" and "coder") analyze problems and generate solutions.
-- **Structured Workflows**: supports default and incremental problem-solving approaches.
-- **Comprehensive Logging**: records every step of the reasoning and solution process.
-- **Visualized Outputs**: generates rich visual representations of puzzles and solutions.
-- **Code Generation**: transforms natural language reasoning into executable Python code.
+- **`SEER Reasoning Engine <https://geometor.github.io/seer/>`_** — Multi-agent program synthesis and visual reasoning documentation.
+- **`Blind Puzzle Arena <https://geometor.github.io/seer/modules/>`_** — Clean-room trial dealing, strict two-attempt submission protocols, and stdio MCP server integration.
+- **`Session & Trial Architecture <https://geometor.github.io/seer/usage/>`_** — Comprehensive JSON session logging, cell-accuracy metrics, and visual difference maps.
+- **`Agent Topologies & Workflows <https://geometor.github.io/seer/mission/>`_** — Collaborative problem-solving configurations including Single-Seer and Dreamer-Coder pipelines.
 
 Architecture
 ------------
 
-SEER is built around a collaborative AI system where different roles analyze and solve puzzles:
+SEER structures reasoning around collaborative AI roles and execution sandboxes:
 
-1. **Dreamer**: Analyzes puzzle examples, identifies patterns, and describes transformations.
-2. **Coder**: Converts the dreamer's insights into executable code.
-3. **Workflows**: Orchestrate the interaction between roles.
-4. **Session Management**: Records all interactions, solutions, and results.
+1. **Dreamer**: Analyzes ARC grid examples, identifies invariant geometric transformations, and writes natural language programs.
+2. **Coder**: Synthesizes verified Python transformation functions from the Dreamer's specifications.
+3. **Arena & MCP**: Delivers clean-room blind puzzle trials with zero test output leakage and evaluates candidate solutions via stdio JSON-RPC.
+4. **Session Loggers**: Preserves complete empirical traces—prompts, responses, synthesized code, test executions, and visual diffs.
 
-Installation
-------------
+Repository Contents
+-------------------
 
-.. code-block:: bash
+- ``docsrc/`` — RST documentation, guides, and API tracks compiled by `PHOTON publish <https://github.com/photon-platform/publish>`_.
+- ``src/geometor/seer/`` — Multi-agent synthesis engine, arena protocol, stdio MCP server, and session managers.
 
-    git clone https://github.com/geometor/seer.git
-    cd seer
-    python -m venv .venv
-    source .venv/bin/activate
-    pip install -e .
-
-Usage
------
-
-SEER requires a configuration directory with an ``index.yaml``.
-
-.. code-block:: python
-
-    from pathlib import Path
-    from geometor.seer import Seer
-    from geometor.seer.config import Config
-
-    # Load configuration
-    config = Config(Path("./config"))
-    seer = Seer(config)
-    # ... run logic
-
-For command-line tools:
+Local Build & Verification
+--------------------------
 
 .. code-block:: bash
 
-    seer_rebuild_indexes --session_dir path/to/sessions
+   publish build
+   uv run --no-sync pytest
 
-Resources
----------
+Part of the GEOMETOR Knowledge Archive
+--------------------------------------
 
-- **Source Code**: https://github.com/geometor/seer
-- **Issues**: https://github.com/geometor/seer/issues
+Explore all **74 Book Codices** and **11 Mathematical Catalogs** at https://geometor.com/books/.

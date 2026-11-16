@@ -1,6 +1,3 @@
-``-`` 
+**Multi-agent Python program-synthesis engine for abstract visual reasoning (ARC-AGI).**
 
-
-    perception and discernment
-
-.. todo:: complete project description in intro.rst
+SEER models perception and discernment by decomposing visual puzzles into natural-language hypotheses, executable Python functions, and automated visual difference verifications. Operating both as a standalone synthesis pipeline and as a standardized stdio MCP server for the Blind Puzzle Arena, SEER records every step of the cognitive search process into reproducible session logs.
