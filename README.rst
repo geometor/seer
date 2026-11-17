@@ -13,10 +13,10 @@ Mission
 Capabilities & Interactive Docs
 -------------------------------
 
-- **`SEER Reasoning Engine <https://geometor.github.io/seer/>`_** — Multi-agent program synthesis and visual reasoning documentation.
-- **`Blind Puzzle Arena <https://geometor.github.io/seer/modules/>`_** — Clean-room trial dealing, strict two-attempt submission protocols, and stdio MCP server integration.
-- **`Session & Trial Architecture <https://geometor.github.io/seer/usage/>`_** — Comprehensive JSON session logging, cell-accuracy metrics, and visual difference maps.
-- **`Agent Topologies & Workflows <https://geometor.github.io/seer/mission/>`_** — Collaborative problem-solving configurations including Single-Seer and Dreamer-Coder pipelines.
+- `SEER Reasoning Engine <https://geometor.github.io/seer/>`_ — Multi-agent program synthesis and visual reasoning documentation.
+- `Blind Puzzle Arena <https://geometor.github.io/seer/modules/>`_ — Clean-room trial dealing, strict two-attempt submission protocols, and stdio MCP server integration.
+- `Session & Trial Architecture <https://geometor.github.io/seer/usage/>`_ — Comprehensive JSON session logging, cell-accuracy metrics, and visual difference maps.
+- `Agent Topologies & Workflows <https://geometor.github.io/seer/mission/>`_ — Collaborative problem-solving configurations including Single-Seer and Dreamer-Coder pipelines.
 
 Architecture
 ------------
