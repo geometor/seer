@@ -116,6 +116,13 @@
     // Ensure <defs> tick markers (#geom-tick-1/2/3), 3-vertex segment paths, and
     // 3-vertex angle arc paths (.geom-ang-arc) exist in an SVG element.
     ensureSvgTickInfrastructure(svg) {
+      if (
+        window.GeometorStageUtils &&
+        typeof window.GeometorStageUtils.ensureTickInfrastructure === 'function'
+      ) {
+        window.GeometorStageUtils.ensureTickInfrastructure(svg, { markerPrefixes: ['geom'] });
+        return;
+      }
       const svgNs = 'http://www.w3.org/2000/svg';
 
       // 1. Ensure <defs> with #geom-tick-1, #geom-tick-2, #geom-tick-3
@@ -251,6 +258,13 @@
       }
 
       if (!str) return null;
+
+      if (
+        window.GeometorStageUtils &&
+        typeof window.GeometorStageUtils.parseGeometorRef === 'function'
+      ) {
+        return window.GeometorStageUtils.parseGeometorRef(str, graphicId);
+      }
 
       const extractPts = (inner) => {
         const tokens = inner.trim().split(/[\s,]+/).filter(Boolean);
@@ -448,6 +462,25 @@
         svg.setAttribute('data-graphic-id', fullGid);
 
         this.ensureSvgTickInfrastructure(svg);
+
+        // Adopt interactive non-thumbnail diagrams with Explorer's canonical GeometorStage
+        // (pan/zoom, toolbar, fullscreen, labels toggle, Liang-Barsky lines, 8-slot labels)
+        if (
+          typeof window.GeometorStage === 'function' &&
+          !svg._geometorStage &&
+          !svg.classList.contains('euclid-thumbnail') &&
+          !svg.classList.contains('geometor-etc-drawing') &&
+          !svg.closest('.collection')
+        ) {
+          new window.GeometorStage(svg, {
+            graphicId: fullGid,
+            interactivePanZoom: true,
+            wheelRequiresModifier: true,
+            showToolbar: true,
+            delegateHover: false,
+            coordMode: 'auto',
+          });
+        }
 
         const candidates = svg.querySelectorAll('[data-ref], [id]');
         candidates.forEach((el) => {
@@ -669,8 +702,8 @@
         });
       });
 
-      // 2. Contextual fallback for untagged MathJax / KaTeX math elements
-      const mathEls = container.querySelectorAll('mjx-container, .katex');
+      // 2. Contextual fallback for untagged MathJax v4 math elements
+      const mathEls = container.querySelectorAll('mjx-container');
       mathEls.forEach((kel) => {
         if (kel.closest('[data-ref]') || kel.closest('.euclid-figure-container')) return;
 
@@ -815,6 +848,17 @@
 
     // Spawn a clean solid coincidence ring around a point circle element
     addCoincideRing(ptCircle) {
+      if (
+        window.GeometorStageUtils &&
+        typeof window.GeometorStageUtils.addCoincideRing === 'function'
+      ) {
+        const stage = ptCircle?.ownerSVGElement?._geometorStage;
+        window.GeometorStageUtils.addCoincideRing(ptCircle, {
+          coordMode: stage ? stage.coordMode : 'pixel',
+          unitsPerPixel: stage ? stage.getUnitsPerPixel() : 1,
+        });
+        return;
+      }
       if (!ptCircle || !ptCircle.ownerSVGElement) return;
       const svg = ptCircle.ownerSVGElement;
       const cx = ptCircle.getAttribute('cx');
@@ -1306,7 +1350,7 @@
       const controllableMap = new Map();
       svgs.forEach((svg) => {
         const els = svg.querySelectorAll(
-          '#elements > *, #graphics > *, #points > *, #labels > *'
+          '[data-layer="elements"] > *, [data-layer="graphics"] > *, [data-layer="points"] > *, [data-layer="labels"] > *, #elements > *, #graphics > *, #points > *, #labels > *'
         );
         const candidates =
           els.length > 0
