@@ -5,7 +5,7 @@ authors = [
   { name="geometor", email="github@geometor.com" },
 ]
 description = "An AI-driven framework for solving abstraction and reasoning challenges."
-readme = "README.rst"
+readme = "README.md"
 requires-python = ">=3.13"
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -29,6 +29,8 @@ dependencies = [
 [project.scripts]
 # seer = "geometor.seer.__main__:run"
 seer_rebuild_indexes = "geometor.seer.rebuild_indexes:main"
+seer-mcp = "geometor.seer.mcp_server:main"
+seer-arena = "geometor.seer.arena:main"
 
 [build-system]
 requires = ["setuptools", "setuptools-scm"]
@@ -41,6 +43,9 @@ namespaces = true
 
 [tool.setuptools.dynamic]
 version = {attr = "geometor.seer.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/geometor/seer/tasks/tests"]
 
 [project.urls]
 "Website" = "https://geometor.github.io/seer"

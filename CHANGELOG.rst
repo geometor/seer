@@ -3,6 +3,13 @@ changelog
 
 :project: geometor.seer
 
+0.1.0
+-----
+*2026-11-29*
+
+- **added**: **Blind Puzzle Arena & Stdio MCP Server** (``arena.py``, ``mcp_server.py``, ``seer-mcp`` / ``seer-arena`` CLI entrypoints, agent prompt profiles under ``agents/``, and ``tests/test_mcp_arena.py``) providing clean-room ARC-AGI trial dealing and two-attempt verification without test output leakage.
+- **changed**: Standardized ``README.md`` and Semantic Digital Archive Sphinx homepage with medallion branding, refreshed Foundation HTML+CSS social banners, and rebuilt clean documentation with ``photon-platform/publish`` ``v0.6.0``.
+
 0.0.1 
 -----
 

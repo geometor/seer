@@ -8,6 +8,10 @@
 SEER
 ====
 
+.. image:: _static/medallion.svg
+   :alt: SEER Medallion
+   :class: repo-medallion-hero
+
 ``geometor.seer`` is the abstract visual reasoning and program-synthesis engine of the interconnected `GEOMETOR <https://geometor.com/books/>`_ semantic digital archive. It investigates how collaborative cognitive topologies ("Dreamer" and "Coder") discover transformation invariants and synthesize executable Python programs from minimal geometric demonstrations.
 
 .. include:: intro.rst
