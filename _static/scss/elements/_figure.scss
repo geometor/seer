@@ -20,6 +20,24 @@ figure {
     width: 100%;
   }
 
-  &:hover > {
+  &.archival-plate img,
+  &.archival-plate picture img {
+    mix-blend-mode: screen;
+  }
+}
+
+body.light-mode {
+  figure.archival-plate img,
+  figure.archival-plate picture img {
+    filter: invert(1) contrast(1.06);
+    mix-blend-mode: multiply;
+  }
+}
+
+@media print {
+  figure.archival-plate img,
+  figure.archival-plate picture img {
+    filter: invert(1) contrast(1.08);
+    mix-blend-mode: multiply;
   }
 }
