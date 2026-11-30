@@ -5276,25 +5276,25 @@ svg.euclid-graphic circle.geom-coincide-ring-outer {
 
 .book-reading-pane .book-content .collection > article.excerpt > .content > section h2 {
   font-family: var(--book-font-display) !important;
-  font-size: 1.18rem !important;
+  font-size: 1.2rem;
   font-weight: 600;
-  line-height: 1.3 !important;
-  margin: 0 0 0.4rem 0 !important;
+  line-height: 1.26 !important;
+  margin: 0 0 0.28rem 0 !important;
   text-indent: 0 !important;
+  text-align: left !important;
 }
 
 .book-reading-pane .book-content .collection > article.excerpt > .content > section h2 a {
-  color: var(--book-link) !important;
+  color: var(--book-text, #f3ede3) !important;
   text-decoration: none !important;
 }
 
 .book-reading-pane .book-content .collection > article.excerpt > .content > section h2 a:hover {
-  color: var(--book-link-hover) !important;
-  text-decoration: underline !important;
+  color: var(--book-accent, #e8b85a) !important;
+  text-decoration: none !important;
 }
 
-.book-reading-pane .book-content .collection > article.excerpt > .content > section .enunciation,
-.book-reading-pane .book-content .collection > article.excerpt > .content > section p {
+.book-reading-pane .book-content .collection > article.excerpt > .content > section .enunciation {
   text-indent: 0 !important;
   font-style: italic;
   font-size: 1.02rem;
@@ -5305,7 +5305,19 @@ svg.euclid-graphic circle.geom-coincide-ring-outer {
   hyphens: auto;
 }
 
+.book-reading-pane .book-content .collection > article.excerpt > .content > section p {
+  text-indent: 0 !important;
+  font-style: normal;
+  font-size: 0.98rem;
+  line-height: 1.48;
+  color: var(--book-text);
+  margin: 0 !important;
+  text-align: left !important;
+  hyphens: auto;
+}
+
 .book-reading-pane .book-content .collection > article.excerpt > .content > section .enunciation p {
+  font-style: italic;
   margin-bottom: 0.25rem !important;
 }
 
@@ -5318,22 +5330,22 @@ svg.euclid-graphic circle.geom-coincide-ring-outer {
 }
 
 .book-reading-pane .book-content .collection.layout-cards {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 21rem));
-  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  justify-content: start;
   gap: 1rem;
 }
 
 .book-reading-pane .book-content .collection.layout-cards > article.excerpt > .content {
   flex-direction: column !important;
   justify-content: flex-start !important;
-  align-items: center !important;
-  text-align: center !important;
+  align-items: stretch !important;
+  text-align: left !important;
 }
 
 .book-reading-pane .book-content .collection.layout-cards > article.excerpt > .content > figure {
   width: 100%;
   height: 11.5rem;
-  margin: 0 auto 0.25rem auto;
+  margin: 0 0 0.25rem 0;
 }
 
 .book-reading-pane .book-content .collection.layout-cards > article.excerpt > .content > section {
@@ -5343,7 +5355,7 @@ svg.euclid-graphic circle.geom-coincide-ring-outer {
 .book-reading-pane .book-content .collection.layout-cards > article.excerpt > .content > section h2,
 .book-reading-pane .book-content .collection.layout-cards > article.excerpt > .content > section .enunciation,
 .book-reading-pane .book-content .collection.layout-cards > article.excerpt > .content > section p {
-  text-align: center !important;
+  text-align: left !important;
   hyphens: none;
 }
 
@@ -6038,11 +6050,11 @@ body.light-mode .collection-directory select.collection-directory-sort {
 .collection-directory-meta {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 0.6rem;
+  justify-content: flex-start;
+  gap: 0.2rem 0.45rem;
   font-size: 0.8rem;
   color: var(--book-text-muted, inherit);
-  margin: 0.25rem 0;
+  margin: 0.25rem 0 0.45rem;
 }
 
 .collection-directory-grid.layout-banners .collection-directory-meta,
@@ -6051,9 +6063,9 @@ body.light-mode .collection-directory select.collection-directory-sort {
 }
 
 .collection-directory-excerpt {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  margin: 0.2rem 0 0.35rem;
+  font-size: 0.94rem;
+  line-height: 1.48;
+  margin: 0.15rem 0 0.65rem;
 }
 
 .collection-directory-excerpt p {
@@ -6063,7 +6075,7 @@ body.light-mode .collection-directory select.collection-directory-sort {
 .collection-directory-tags {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.3rem;
   margin: 0.35rem 0 0.25rem;
 }
@@ -6081,7 +6093,7 @@ body.light-mode .collection-directory select.collection-directory-sort {
 }
 
 .collection-directory-links {
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 0.45rem;
 }
 
@@ -6913,6 +6925,8 @@ body.light-mode .home-actions a:hover {
 article.card {
   position: relative;
   /* Default placement: small medallion seal in card header; corner badge opt-in via CSS */
+  /* Ensure full-height flex column so listing footers pin cleanly at card bottom */
+  /* Archival Plate Graphic Treatments */
 }
 
 article.card .card-media {
@@ -6957,18 +6971,46 @@ article.card .card-header-text {
   min-width: 0;
 }
 
+article.card .card-seal-inline {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  border-radius: 9999px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--book-border, #3d3934);
+  background: var(--book-bg, #18181b);
+}
+
+article.card .card-seal-inline img,
+article.card .card-seal-inline svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 article.card .card-kicker {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.42rem;
   font-family: var(--geom-font-sans, "Fira Sans Condensed", sans-serif);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--book-accent, #e8b85a);
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.28rem;
+}
+
+article.card .card-kicker--hero {
+  color: var(--book-text-muted, #9c958a);
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.25rem;
 }
 
 article.card .card-type-badge {
@@ -6982,11 +7024,91 @@ article.card .card-subtitle {
   margin: 0.1rem 0 0.25rem;
   font-size: 0.92rem;
   color: var(--book-text-muted, #9c958a);
+  line-height: 1.3;
+}
+
+article.card .card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.18rem 0.42rem;
+  font-family: var(--geom-font-sans, "Fira Sans Condensed", sans-serif);
+  font-size: 0.78rem;
+  color: var(--book-text-muted, #9c958a);
+  margin: 0.35rem 0 0.45rem;
+}
+
+article.card .card-meta-sep {
+  color: var(--book-text-dim, #787268);
+  user-select: none;
 }
 
 article.card .card-body,
 article.card .card-body p {
   font-style: normal;
+}
+
+article.card > .card-inner {
+  flex: 1;
+  height: 100%;
+}
+
+article.card section.card-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  text-align: left !important;
+}
+
+article.card section.card-main > * {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+article.card .card-listing-footer {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid color-mix(in srgb, var(--book-border, #3d3934) 65%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+}
+
+article.card .card-listing-footer .card-tags,
+article.card .card-listing-footer .collection-directory-tags {
+  margin: 0;
+  justify-content: flex-start;
+}
+
+article.card .card-listing-footer .collection-directory-links {
+  margin: 0;
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+article.card figure.card-media.card-media--inverted {
+  background: #121215;
+}
+
+article.card figure.card-media.card-media--inverted img {
+  filter: invert(0.92) sepia(0.16) contrast(1.18) brightness(0.96);
+  mix-blend-mode: screen;
+}
+
+article.card figure.card-media.card-media--matted {
+  background: #f4efe4;
+  border-color: rgba(232, 184, 90, 0.32);
+}
+
+article.card figure.card-media.card-media--matted img {
+  mix-blend-mode: multiply;
 }
 
 article.card .card-local-note {
@@ -7034,6 +7156,228 @@ article.card .card-local-note > p:last-child {
 .collection.layout-list article.card .card-tags,
 .collection.layout-list article.card .card-medallion--header {
   display: none;
+}
+
+.collection.layout-list article.card .card-listing-footer {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+/* Clamp card descriptions to 3 lines in vertical card grids for clean row rhythm */
+.collection.layout-cards article.card .card-body p,
+.collection-directory-grid.layout-cards article.card .card-body p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.collection.layout-cards article.card .card-body,
+.collection-directory-grid.layout-cards article.card .card-body {
+  margin-bottom: 0.75rem;
+}
+
+/* =========================================================================
+   Unified Homepage Book Hero Layout (`.collection.layout-hero` & `.card--hero`)
+   ========================================================================= */
+.collection.layout-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 52rem;
+  margin: 1rem auto 1.75rem;
+  grid-template-columns: none;
+}
+
+.card-embed.layout-hero {
+  display: block;
+  max-width: 52rem;
+  margin: 1rem auto 1.25rem;
+}
+
+article.card.card--hero {
+  padding: 1.25rem 1.4rem;
+  background: var(--book-surface, #272629);
+  border: 1px solid var(--book-border, #3d3934);
+  border-radius: 7px;
+}
+
+article.card.card--hero:hover {
+  border-color: color-mix(in srgb, var(--book-accent, #e8b85a) 55%, var(--book-border, #3d3934));
+}
+
+article.card.card--hero > .card-inner {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 1.45rem;
+  align-items: stretch;
+}
+
+article.card.card--hero.card--no-media > .card-inner {
+  grid-template-columns: 1fr;
+}
+
+article.card.card--hero figure.card-media {
+  width: 224px;
+  height: 168px;
+  margin: 0;
+  padding: 0.65rem;
+  align-self: center;
+  background: color-mix(in srgb, var(--book-bg, #18181b) 88%, #000000);
+  border: 1px solid color-mix(in srgb, var(--book-border, #3d3934) 80%, transparent);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+article.card.card--hero figure.card-media a {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+article.card.card--hero figure.card-media svg,
+article.card.card--hero figure.card-media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+article.card.card--hero section.card-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left !important;
+  min-width: 0;
+}
+
+article.card.card--hero section.card-main h2.card-title {
+  font-family: var(--book-font-serif, "EB Garamond", Georgia, serif) !important;
+  font-size: 1.52rem !important;
+  font-weight: 600;
+  line-height: 1.18 !important;
+  margin: 0 !important;
+  text-align: left !important;
+  color: var(--book-text, #f3ede3);
+}
+
+article.card.card--hero section.card-main h2.card-title a {
+  color: var(--book-text, #f3ede3) !important;
+  text-decoration: none !important;
+}
+
+article.card.card--hero section.card-main h2.card-title a:hover {
+  color: var(--book-accent, #e8b85a) !important;
+}
+
+article.card.card--hero section.card-main .card-subtitle {
+  font-style: italic !important;
+  font-size: 0.98rem !important;
+  color: var(--book-text-muted, #9c958a) !important;
+  margin: 0.14rem 0 0.5rem !important;
+  text-align: left !important;
+}
+
+article.card.card--hero section.card-main .card-body {
+  margin: 0 0 0.85rem;
+}
+
+article.card.card--hero section.card-main .card-body p {
+  font-style: normal !important;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--book-text, #d6cfc5);
+  text-indent: 0 !important;
+  text-align: left !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+article.card.card--hero .card-hero-footer {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start !important;
+  gap: 0.4rem 1rem;
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px solid color-mix(in srgb, var(--book-border, #3d3934) 65%, transparent);
+  text-align: left !important;
+}
+
+article.card.card--hero .card-primary-link {
+  font-family: var(--geom-font-sans, "Fira Sans Condensed", sans-serif);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none !important;
+  color: var(--book-accent, #e8b85a) !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+article.card.card--hero .card-primary-link:hover {
+  text-decoration: underline !important;
+}
+
+article.card.card--hero .card-highlights {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.25rem 0.5rem;
+  font-family: var(--geom-font-sans, "Fira Sans Condensed", sans-serif);
+  font-size: 0.82rem;
+  text-transform: none !important;
+  text-align: left !important;
+  color: var(--book-text-dim, #787268);
+}
+
+article.card.card--hero .card-highlights .card-highlights-label {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.69rem;
+  color: var(--book-text-dim, #787268);
+}
+
+article.card.card--hero .card-highlights a {
+  color: var(--book-text-muted, #9c958a) !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+}
+
+article.card.card--hero .card-highlights a:hover {
+  color: var(--book-text, #d6cfc5) !important;
+  text-decoration: underline !important;
+}
+
+@media (max-width: 720px) {
+  article.card.card--hero > .card-inner {
+    grid-template-columns: 1fr;
+  }
+  article.card.card--hero figure.card-media {
+    width: 100%;
+    height: 170px;
+  }
+}
+
+body.light-mode article.card figure.card-media.card-media--inverted {
+  background: #f3eee3;
+}
+
+body.light-mode article.card figure.card-media.card-media--inverted img {
+  filter: contrast(1.06);
+  mix-blend-mode: multiply;
 }
 
 /* =========================================================================

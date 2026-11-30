@@ -44,15 +44,27 @@
     var hasYear = cards.some(function (c) { return parseYearValue(c.getAttribute("data-year")) !== null; });
     var hasPub = cards.some(function (c) { return c.getAttribute("data-published-at") !== ""; });
 
+    var kindCounts = {};
+    var topicCounts = {};
     var langCounts = {};
     var eraCounts = {};
     cards.forEach(function (c) {
+      var rawKinds = c.getAttribute("data-kinds") || "";
+      rawKinds.split("|").filter(Boolean).forEach(function (k) {
+        kindCounts[k] = (kindCounts[k] || 0) + 1;
+      });
+      var rawTopics = c.getAttribute("data-topics") || "";
+      rawTopics.split("|").filter(Boolean).forEach(function (t) {
+        topicCounts[t] = (topicCounts[t] || 0) + 1;
+      });
       var rawLangs = c.getAttribute("data-languages") || "";
       rawLangs.split("|").filter(Boolean).forEach(function (l) {
         langCounts[l] = (langCounts[l] || 0) + 1;
       });
-      var era = c.getAttribute("data-era") || "";
-      if (era) eraCounts[era] = (eraCounts[era] || 0) + 1;
+      var rawEras = c.getAttribute("data-era") || "";
+      rawEras.split("|").filter(Boolean).forEach(function (e) {
+        eraCounts[e] = (eraCounts[e] || 0) + 1;
+      });
     });
 
     var sortSel = controls.querySelector(".collection-directory-sort");
@@ -80,6 +92,8 @@
     var defaultSort = hasDeath ? "death_asc" : (hasPub ? "pub_desc" : (hasYear ? "year_asc" : "title_asc"));
     var state = {
       q: params.get("q") || "",
+      kind: params.get("kind") || "All",
+      topic: params.get("topic") || "All",
       lang: params.get("lang") || "All",
       era: params.get("era") || "All",
       sort: params.get("sort") || defaultSort,
@@ -89,32 +103,44 @@
     var searchInp = controls.querySelector(".collection-directory-search");
     searchInp.value = state.q;
 
+    var KIND_ORDER = ["Book", "Catalog", "Books", "Catalogs", "People", "Modules"];
+    var kinds = Object.keys(kindCounts).sort(function (a, b) {
+      var ia = KIND_ORDER.indexOf(a);
+      var ib = KIND_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return compareNatural(a, b);
+    });
+    var topics = Object.keys(topicCounts).sort(compareNatural);
+    var langs = Object.keys(langCounts).sort(compareNatural);
+    var eras = Object.keys(eraCounts);
+
+    function renderPillRow(label, filterKey, items) {
+      if (items.length <= 1) return "";
+      var row = '<div class="collection-directory-pills"><span class="collection-directory-label">' + label + "</span>";
+      ["All"].concat(items).forEach(function (val) {
+        var active = state[filterKey] === val ? " is-active" : "";
+        row += '<button type="button" class="collection-directory-pill' + active + '" data-filter="' + filterKey + '" data-val="' + val + '">' + val + "</button>";
+      });
+      row += "</div>";
+      return row;
+    }
+
     var filtersWrap = controls.querySelector(".collection-directory-filters");
     var filterHtml = "";
-    var langs = Object.keys(langCounts).sort();
-    if (langs.length > 1) {
-      filterHtml += '<div class="collection-directory-pills"><span class="collection-directory-label">Language:</span>';
-      ["All"].concat(langs).forEach(function (l) {
-        var active = state.lang === l ? " is-active" : "";
-        filterHtml += '<button type="button" class="collection-directory-pill' + active + '" data-filter="lang" data-val="' + l + '">' + l + "</button>";
-      });
-      filterHtml += "</div>";
-    }
-    var eras = Object.keys(eraCounts);
-    if (eras.length > 1) {
-      filterHtml += '<div class="collection-directory-pills"><span class="collection-directory-label">Group:</span>';
-      ["All"].concat(eras).forEach(function (e) {
-        var active = state.era === e ? " is-active" : "";
-        filterHtml += '<button type="button" class="collection-directory-pill' + active + '" data-filter="era" data-val="' + e + '">' + e + "</button>";
-      });
-      filterHtml += "</div>";
-    }
+    filterHtml += renderPillRow("Kind:", "kind", kinds);
+    filterHtml += renderPillRow("Topic:", "topic", topics);
+    filterHtml += renderPillRow("Language:", "lang", langs);
+    filterHtml += renderPillRow("Group:", "era", eras);
     filtersWrap.innerHTML = filterHtml;
     controls.hidden = false;
 
     function syncUrl() {
       var p = new URLSearchParams();
       if (state.q) p.set("q", state.q);
+      if (state.kind !== "All") p.set("kind", state.kind);
+      if (state.topic !== "All") p.set("topic", state.topic);
       if (state.lang !== "All") p.set("lang", state.lang);
       if (state.era !== "All") p.set("era", state.era);
       if (state.sort !== defaultSort) p.set("sort", state.sort);
@@ -158,12 +184,16 @@
       });
 
       cards.forEach(function (card) {
+        var cKinds = (card.getAttribute("data-kinds") || "").split("|").filter(Boolean);
+        var cTopics = (card.getAttribute("data-topics") || "").split("|").filter(Boolean);
         var cLangs = (card.getAttribute("data-languages") || "").split("|").filter(Boolean);
-        var cEra = card.getAttribute("data-era") || "";
+        var cEras = (card.getAttribute("data-era") || "").split("|").filter(Boolean);
         var cHay = (card.getAttribute("data-search") || "").toLowerCase();
         var show = true;
+        if (state.kind !== "All" && cKinds.indexOf(state.kind) === -1) show = false;
+        if (state.topic !== "All" && cTopics.indexOf(state.topic) === -1) show = false;
         if (state.lang !== "All" && cLangs.indexOf(state.lang) === -1) show = false;
-        if (state.era !== "All" && cEra !== state.era) show = false;
+        if (state.era !== "All" && cEras.indexOf(state.era) === -1) show = false;
         if (qLow && cHay.indexOf(qLow) === -1) show = false;
         card.style.display = show ? "" : "none";
         if (show) visibleCount++;

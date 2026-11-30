@@ -2523,25 +2523,25 @@ svg.euclid-graphic circle.geom-coincide-ring-outer {
 
         h2 {
           font-family: var(--book-font-display) !important;
-          font-size: 1.18rem !important;
+          font-size: 1.2rem;
           font-weight: 600;
-          line-height: 1.3 !important;
-          margin: 0 0 0.4rem 0 !important;
+          line-height: 1.26 !important;
+          margin: 0 0 0.28rem 0 !important;
           text-indent: 0 !important;
+          text-align: left !important;
 
           a {
-            color: var(--book-link) !important;
+            color: var(--book-text, #f3ede3) !important;
             text-decoration: none !important;
 
             &:hover {
-              color: var(--book-link-hover) !important;
-              text-decoration: underline !important;
+              color: var(--book-accent, #e8b85a) !important;
+              text-decoration: none !important;
             }
           }
         }
 
-        .enunciation,
-        p {
+        .enunciation {
           text-indent: 0 !important;
           font-style: italic;
           font-size: 1.02rem;
@@ -2552,7 +2552,19 @@ svg.euclid-graphic circle.geom-coincide-ring-outer {
           hyphens: auto;
         }
 
+        p {
+          text-indent: 0 !important;
+          font-style: normal;
+          font-size: 0.98rem;
+          line-height: 1.48;
+          color: var(--book-text);
+          margin: 0 !important;
+          text-align: left !important;
+          hyphens: auto;
+        }
+
         .enunciation p {
+          font-style: italic;
           margin-bottom: 0.25rem !important;
 
           &:last-child {
@@ -2568,20 +2580,20 @@ svg.euclid-graphic circle.geom-coincide-ring-outer {
   }
 
   &.layout-cards {
-    grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 16rem)"}, 21rem));
-    justify-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 17.5rem)"}, 1fr));
+    justify-content: start;
     gap: 1rem;
 
     > article.excerpt > .content {
       flex-direction: column !important;
       justify-content: flex-start !important;
-      align-items: center !important;
-      text-align: center !important;
+      align-items: stretch !important;
+      text-align: left !important;
 
       > figure {
         width: 100%;
         height: 11.5rem;
-        margin: 0 auto 0.25rem auto;
+        margin: 0 0 0.25rem 0;
       }
 
       > section {
@@ -2590,7 +2602,7 @@ svg.euclid-graphic circle.geom-coincide-ring-outer {
         h2,
         .enunciation,
         p {
-          text-align: center !important;
+          text-align: left !important;
           hyphens: none;
         }
       }
@@ -3276,20 +3288,20 @@ body.light-mode .collection-directory select.collection-directory-sort {
 .collection-directory-meta {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 0.6rem;
+  justify-content: flex-start;
+  gap: 0.2rem 0.45rem;
   font-size: 0.8rem;
   color: var(--book-text-muted, inherit);
-  margin: 0.25rem 0;
+  margin: 0.25rem 0 0.45rem;
 }
 .collection-directory-grid.layout-banners .collection-directory-meta,
 .collection-directory-grid.layout-list .collection-directory-meta {
   justify-content: flex-start;
 }
 .collection-directory-excerpt {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  margin: 0.2rem 0 0.35rem;
+  font-size: 0.94rem;
+  line-height: 1.48;
+  margin: 0.15rem 0 0.65rem;
 }
 .collection-directory-excerpt p {
   margin: 0;
@@ -3297,7 +3309,7 @@ body.light-mode .collection-directory select.collection-directory-sort {
 .collection-directory-tags {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.3rem;
   margin: 0.35rem 0 0.25rem;
 }
@@ -3312,7 +3324,7 @@ body.light-mode .collection-directory select.collection-directory-sort {
   border: 1px solid var(--book-border, rgba(148, 163, 184, 0.28));
 }
 .collection-directory-links {
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 0.45rem;
 }
 .collection-directory-grid.layout-banners .collection-directory-links,

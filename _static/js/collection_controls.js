@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const collections = document.querySelectorAll('.collection');
 
     collections.forEach(collection => {
-        if (collection.classList.contains('card-embed')) {
+        if (collection.classList.contains('card-embed') || collection.classList.contains('layout-hero')) {
             return;
         }
         // Create controls container
